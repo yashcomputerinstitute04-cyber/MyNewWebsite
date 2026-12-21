@@ -1,0 +1,6 @@
+{
+  "name": "Yash Computers",
+  "description": "Official website, student portal, course catalog, admission inquiry desk, and institute management software for Yash Computers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
