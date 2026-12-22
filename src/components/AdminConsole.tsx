@@ -40,6 +40,7 @@ import {
 } from '../types';
 import {
   BATCH_OPTIONS,
+  COURSE_IMAGE_OPTIONS,
   IMG_ACCOUNTING,
   IMG_DESIGN,
   IMG_LOGO,
@@ -1853,6 +1854,9 @@ function CourseFormModal({
   const [description, setDescription] = useState(editing?.description || '');
   const [syllabusText, setSyllabusText] = useState((editing?.syllabus || []).join('\n'));
   const [pdfUrl, setPdfUrl] = useState(editing?.pdfUrl || '');
+  const [imageUrl, setImageUrl] = useState(
+    editing?.imageUrl || categoryImage(editing?.category || 'Programming & Data')
+  );
   const [eligibility, setEligibility] = useState(editing?.eligibility || '');
   const [certification, setCertification] = useState(editing?.certification || '');
   const [status, setStatus] = useState<'Running' | 'Paused'>(editing?.status || 'Running');
@@ -1878,7 +1882,7 @@ function CourseFormModal({
             nextStartDate,
             description: description.trim(),
             syllabus: modules.length ? modules : ['Fundamentals & Lab Practice'],
-            imageUrl: editing?.imageUrl || categoryImage(category),
+            imageUrl: imageUrl || categoryImage(category),
             pdfUrl: pdfUrl.trim() || undefined,
             eligibility: eligibility.trim() || undefined,
             certification: certification.trim() || undefined,
@@ -1946,6 +1950,39 @@ function CourseFormModal({
           <div className="sm:col-span-2">
             <label className="block text-xs font-medium text-slate-600">Batch Timings</label>
             <input type="text" value={batchTimings} onChange={(e) => setBatchTimings(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs" />
+          </div>
+          <div className="sm:col-span-2">
+            <label className="block text-xs font-medium text-slate-600">Course Photo</label>
+            <div className="mt-1 flex items-center gap-3">
+              <div className="h-12 w-16 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
+                <img
+                  src={imageUrl}
+                  alt="Selected course preview"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <select
+                value={
+                  COURSE_IMAGE_OPTIONS.some((opt) => opt.url === imageUrl) ? imageUrl : '__custom__'
+                }
+                onChange={(e) => {
+                  if (e.target.value !== '__custom__') {
+                    setImageUrl(e.target.value);
+                  }
+                }}
+                className="flex-1 min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-700"
+              >
+                {!COURSE_IMAGE_OPTIONS.some((opt) => opt.url === imageUrl) && (
+                  <option value="__custom__">Current custom image</option>
+                )}
+                {COURSE_IMAGE_OPTIONS.map((opt) => (
+                  <option key={opt.url} value={opt.url}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
           <div className="sm:col-span-2">
             <label className="block text-xs font-medium text-slate-600">Prospectus PDF URL (Optional)</label>

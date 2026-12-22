@@ -5,6 +5,27 @@ export const IMG_HERO_LAB = '/src/assets/images/hero_computer_lab_1797671542980.
 export const IMG_PROGRAMMING = '/src/assets/images/course_programming_lab_1797671542724.jpg';
 export const IMG_ACCOUNTING = '/src/assets/images/course_accounting_office_1797671543475.jpg';
 export const IMG_DESIGN = '/src/assets/images/course_design_studio_1797671544273.jpg';
+export const IMG_TALLY_GST = '/src/assets/images/course_tally_gst_1797953150318.jpg';
+export const IMG_DATA_ANALYTICS = '/src/assets/images/course_data_analytics_1797953146438.jpg';
+export const IMG_AUTOCAD = '/src/assets/images/course_autocad_drafting_1797953151178.jpg';
+export const IMG_HARDWARE_NETWORKING =
+  '/src/assets/images/course_hardware_networking_1797953151854.jpg';
+export const IMG_DIGITAL_MARKETING =
+  '/src/assets/images/course_digital_marketing_1797953151205.jpg';
+export const IMG_TYPING = '/src/assets/images/course_typing_practice_1797953152809.jpg';
+
+export const COURSE_IMAGE_OPTIONS: { label: string; url: string }[] = [
+  { label: 'Computer Lab & Classroom (MS-CIT / Spoken English)', url: IMG_HERO_LAB },
+  { label: 'Office Desk & Spreadsheets (MS-Office / Excel / DCA)', url: IMG_ACCOUNTING },
+  { label: 'Tally Prime & GST Accounting', url: IMG_TALLY_GST },
+  { label: 'Data Analytics & BI Dashboards', url: IMG_DATA_ANALYTICS },
+  { label: 'Programming & Code Lab (C / C++ / Java)', url: IMG_PROGRAMMING },
+  { label: 'Computer Hardware & Networking', url: IMG_HARDWARE_NETWORKING },
+  { label: 'Graphic Design Studio', url: IMG_DESIGN },
+  { label: 'AutoCAD 2D & 3D Drafting', url: IMG_AUTOCAD },
+  { label: 'Digital Marketing & AI Tools', url: IMG_DIGITAL_MARKETING },
+  { label: 'Typing Practice (English & Marathi)', url: IMG_TYPING },
+];
 
 export const BATCH_OPTIONS = [
   'Morning · 7:30 AM – 9:30 AM',
@@ -50,7 +71,7 @@ export const INITIAL_SEED_DATA: InstituteData = {
         'Internet, Cloud & Cyber Security (Email, Drive, UPI, DigiLocker & MahaOnline)',
         'Smart Careers & AI Awareness (Everyday Smart Apps & Basic AI Tools)',
       ],
-      imageUrl: IMG_ACCOUNTING,
+      imageUrl: IMG_HERO_LAB,
       pdfUrl:
         '/assets/aistudio/Yash_Computers_-_MS-CIT_Course_Prospectus__PMRDA_Fees__67b7e791.pdf',
       eligibility: 'School students, 10th, 12th & above',
@@ -107,7 +128,7 @@ export const INITIAL_SEED_DATA: InstituteData = {
         'GST Compliance & Taxation (CGST/SGST/IGST, E-Invoice, E-Way Bill, GSTR Returns)',
         'Payroll, MIS Reports & Security (Balance Sheet, P&L, Day Book & Backup)',
       ],
-      imageUrl: IMG_ACCOUNTING,
+      imageUrl: IMG_TALLY_GST,
       pdfUrl: '/assets/aistudio/Yash_Computers_-_Tally_Prime_Prospectus_e8c946dc.pdf',
       eligibility: 'Min. 10th Pass (any stream — non-commerce friendly)',
       certification: 'Authorized Accounting Certificate',
@@ -189,7 +210,7 @@ export const INITIAL_SEED_DATA: InstituteData = {
         'Tableau Data Visualization (LOD Expressions, Maps & Storyboards)',
         'Python for Data Analytics (NumPy, Pandas, Matplotlib, Seaborn & EDA)',
       ],
-      imageUrl: IMG_PROGRAMMING,
+      imageUrl: IMG_DATA_ANALYTICS,
       pdfUrl:
         '/assets/aistudio/Yash_Computers_-_Data_Analytics_1_Year_Diploma_Prospectus_be21b51f.pdf',
       eligibility: '12th Pass, Graduates or Final-Year Students',
@@ -243,7 +264,7 @@ export const INITIAL_SEED_DATA: InstituteData = {
         'Networking Fundamentals & Cabling (LAN/WAN, OSI, TCP/IP & Cat6 RJ-45)',
         'IP Addressing, Wi-Fi & Security (IPv4/IPv6, Subnetting, DHCP, DNS & Routers)',
       ],
-      imageUrl: IMG_PROGRAMMING,
+      imageUrl: IMG_HARDWARE_NETWORKING,
       pdfUrl: '/assets/aistudio/Yash_Computers_-_Hardware___Networking_Prospectus_073bf25e.pdf',
       eligibility: 'Min. 10th Pass / Technical Interest',
       certification: 'Certificate in Computer Hardware & Networking',
@@ -298,7 +319,7 @@ export const INITIAL_SEED_DATA: InstituteData = {
         'Isometric Drawing & 3D Modeling (Extrude, Revolve, Loft, Boolean & Render)',
         'Layouts, Plotting & Live Project (Paper Space, Viewports, Scale & PDF Sheets)',
       ],
-      imageUrl: IMG_DESIGN,
+      imageUrl: IMG_AUTOCAD,
       pdfUrl: '/assets/aistudio/Yash_Computers_-_AutoCAD_Prospectus_fa610f50.pdf',
       eligibility: '10th / 12th / ITI / Diploma / Engineering Degree',
       certification: 'Certificate in AutoCAD 2D & 3D',
@@ -325,7 +346,7 @@ export const INITIAL_SEED_DATA: InstituteData = {
         'Paid Ads — Meta & Google Ads (Lead Generation, Targeting & Retargeting)',
         'AI Marketing, Email & Analytics (ChatGPT, Automation, GA4 & Freelancing)',
       ],
-      imageUrl: IMG_DESIGN,
+      imageUrl: IMG_DIGITAL_MARKETING,
       pdfUrl: '/assets/aistudio/Yash_Computers_-_Digital_Marketing_Prospectus_86d756fa.pdf',
       eligibility: 'Min. 10th Pass / Basic Computer Knowledge',
       certification: 'Certificate in Advanced Digital Marketing with AI',
@@ -351,7 +372,7 @@ export const INITIAL_SEED_DATA: InstituteData = {
         'CCTP Marathi Typing 30 WPM (ISM v6 / Remington Gail Unicode & Letters)',
         'CCTP Marathi Typing 40 WPM (Official Statements & High-Speed Passages)',
       ],
-      imageUrl: IMG_ACCOUNTING,
+      imageUrl: IMG_TYPING,
       pdfUrl:
         '/assets/aistudio/Yash_Computers_-_CCTP_Typing_English___Marathi_30_40_WPM__MSBTE_Certificate__Prospectus_1a282d6b.pdf',
       eligibility: 'Min. 8th / 10th Pass (ideal for Clerk & Govt. exams)',

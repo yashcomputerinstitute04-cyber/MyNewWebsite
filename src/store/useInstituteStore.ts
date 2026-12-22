@@ -13,10 +13,25 @@ import {
   InstituteSettings,
   PaymentMode,
 } from '../types';
-import { INITIAL_SEED_DATA } from '../data/seedData';
+import {
+  IMG_ACCOUNTING,
+  IMG_DESIGN,
+  IMG_PROGRAMMING,
+  INITIAL_SEED_DATA,
+} from '../data/seedData';
 
 const DATA_STORAGE_KEY = 'yash_computers_ims_data_v4';
 const SESSION_STORAGE_KEY = 'yash_computers_session_v1';
+
+const LEGACY_COURSE_IMAGE_BY_ID: Record<string, string> = {
+  'c-mscit': IMG_ACCOUNTING,
+  'c-tally': IMG_ACCOUNTING,
+  'c-da': IMG_PROGRAMMING,
+  'c-hw': IMG_PROGRAMMING,
+  'c-autocad': IMG_DESIGN,
+  'c-dm': IMG_DESIGN,
+  'c-typing': IMG_ACCOUNTING,
+};
 
 function loadInitialData(): InstituteData {
   try {
@@ -24,8 +39,18 @@ function loadInitialData(): InstituteData {
     if (raw) {
       const parsed = JSON.parse(raw) as InstituteData;
       if (parsed && Array.isArray(parsed.courses) && Array.isArray(parsed.students) && parsed.settings) {
+        const seedImageById = new Map(INITIAL_SEED_DATA.courses.map((c) => [c.id, c.imageUrl]));
+        const migratedCourses = parsed.courses.map((course) => {
+          const legacyUrl = LEGACY_COURSE_IMAGE_BY_ID[course.id];
+          const updatedUrl = seedImageById.get(course.id);
+          if (legacyUrl && updatedUrl && course.imageUrl === legacyUrl) {
+            return { ...course, imageUrl: updatedUrl };
+          }
+          return course;
+        });
         return {
           ...parsed,
+          courses: migratedCourses,
           settings: {
             ...INITIAL_SEED_DATA.settings,
             ...parsed.settings,

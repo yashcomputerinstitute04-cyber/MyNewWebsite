@@ -56,6 +56,44 @@ const CATEGORIES: ('All' | CourseCategory)[] = [
   'Skills & Career',
 ];
 
+const TEAM_MEMBERS = [
+  {
+    name: 'Mr. Anil Abaji More',
+    initials: 'AM',
+    photoUrl: '/assets/aistudio/anil_abaji_more_fa9cea3d.jfif',
+    role: 'Founder & Principal Trainer',
+    experience: '20 Years',
+    profile:
+      'Mr. Anil Abaji More is the founder of Yash Computers, bringing 20 years of rich experience in computer education, with deep expertise in Tally and Advanced Courses. Over the last two decades, he has guided thousands of students toward successful careers. Under his leadership, Yash Computers has earned a strong reputation as a trusted educational institute in Pune. He is widely appreciated by students for his ability to simplify complex concepts and deliver practical, industry-ready training.',
+  },
+  {
+    name: 'Mrs. Prajakta Anil More',
+    initials: 'PM',
+    photoUrl: '/assets/aistudio/prajakta_anil_more_photo_955ea10b.jfif',
+    role: 'Sub-Coordinator',
+    experience: '15 Years',
+    profile:
+      'Mrs. Prajakta Anil More has been efficiently serving as the Sub-Coordinator at Yash Computers for the past 15 years. She plays a vital role in overseeing daily institute operations, batch scheduling, examination coordination, and smooth academic administration. Her extensive experience ensures a well-organized, supportive, and welcoming environment for both students and parents.',
+  },
+  {
+    name: 'Ms. Neha Naykin',
+    initials: 'NN',
+    photoUrl: '/assets/aistudio/neha_naykin_e0ae4337.jfif',
+    role: 'Counselor',
+    experience: '5 Years',
+    profile:
+      'Ms. Neha Naykin has been working as a Counselor at Yash Computers for the past 5 years. She helps prospective students choose the right courses by understanding their interests, academic backgrounds, and career goals. From guiding students through the admission process to resolving their queries, she ensures every new learner begins their educational journey with clarity and confidence.',
+  },
+  {
+    name: 'Mr. Atul Dashrath Hatagale',
+    initials: 'AH',
+    role: 'Senior Trainer / Staff',
+    experience: '5 Years',
+    profile:
+      'Mr. Atul Hatagale has been an experienced trainer at Yash Computers for the past 5 years. He specializes in teaching Tally, MS-CIT, and various Advanced Courses. Known for his engaging teaching style and strong focus on hands-on practical sessions, he helps students build a solid foundation in their subjects and achieve excellent results in their examinations.',
+  },
+];
+
 const TESTIMONIALS = [
   {
     name: 'Kiran Bhosale',
@@ -79,6 +117,36 @@ const TESTIMONIALS = [
       'The drafting sheets in Lab A matched the exact layer and plotting standards used by civil offices in Pune. Having morning lab hours also let me finish college classes in parallel.',
   },
 ];
+
+function TeamAvatar({
+  photoUrl,
+  name,
+  initials,
+}: {
+  photoUrl?: string;
+  name: string;
+  initials: string;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  if (photoUrl && !failed) {
+    return (
+      <img
+        src={photoUrl}
+        alt={name}
+        referrerPolicy="no-referrer"
+        onError={() => setFailed(true)}
+        className="h-20 w-20 shrink-0 rounded-xl border border-slate-200 bg-white object-cover object-top"
+      />
+    );
+  }
+
+  return (
+    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 font-display text-lg font-bold text-[#0F172A]">
+      {initials}
+    </div>
+  );
+}
 
 function SafeCourseImage({ src, alt, title }: { src: string; alt: string; title: string }) {
   const [failed, setFailed] = useState(false);
@@ -361,21 +429,21 @@ export function PublicWebsite({
             <div className="mt-12 grid grid-cols-2 gap-6 border-t border-slate-200 pt-8 md:grid-cols-4">
               <div>
                 <p className="font-mono text-2xl font-semibold text-slate-900 tabular-nums">
-                  {runningCourses.length}
+                  20 Years
                 </p>
-                <p className="mt-1 text-xs text-slate-500">Active career courses running</p>
+                <p className="mt-1 text-xs text-slate-500">MKCL authorized center in Pune</p>
               </div>
               <div>
                 <p className="font-mono text-2xl font-semibold text-slate-900 tabular-nums">
-                  2,400+
+                  10,000+
                 </p>
-                <p className="mt-1 text-xs text-slate-500">Graduates trained since 2016</p>
+                <p className="mt-1 text-xs text-slate-500">Students trained & placed</p>
               </div>
               <div>
                 <p className="font-mono text-2xl font-semibold text-slate-900 tabular-nums">
-                  4 Batches
+                  50+
                 </p>
-                <p className="mt-1 text-xs text-slate-500">Morning, afternoon & evening labs</p>
+                <p className="mt-1 text-xs text-slate-500">Vocational & professional courses</p>
               </div>
               <div>
                 <p className="font-mono text-2xl font-semibold text-slate-900 tabular-nums">
@@ -694,42 +762,118 @@ export function PublicWebsite({
           </div>
         </section>
 
-        {/* About & Graduate Outcomes */}
-        <section id="about" className="mx-auto max-w-7xl px-6 py-20">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-2xl">
-              <p className="text-xs font-medium text-[#1D4ED8]">03. Graduate Outcomes</p>
+        {/* About Yash Computers, Our Team & Graduate Outcomes */}
+        <section id="about" className="mx-auto max-w-7xl px-6 py-20 space-y-16">
+          {/* About Overview */}
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5">
+              <p className="text-xs font-medium text-[#1D4ED8]">03. About Yash Computers</p>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 text-balance">
-                Hands-on lab training backed by real student results.
+                Two decades of practical computer education in Pune.
               </h2>
+              <div className="mt-6 grid grid-cols-3 gap-4 border-t border-slate-200 pt-5">
+                <div>
+                  <p className="font-mono text-xl font-semibold text-slate-900 tabular-nums">20 Yrs</p>
+                  <p className="mt-0.5 text-[11px] text-slate-500">MKCL Center</p>
+                </div>
+                <div>
+                  <p className="font-mono text-xl font-semibold text-slate-900 tabular-nums">10,000+</p>
+                  <p className="mt-0.5 text-[11px] text-slate-500">Alumni Trained</p>
+                </div>
+                <div>
+                  <p className="font-mono text-xl font-semibold text-slate-900 tabular-nums">50+</p>
+                  <p className="mt-0.5 text-[11px] text-slate-500">Total Courses</p>
+                </div>
+              </div>
             </div>
-            {settings.googleReviewUrl && (
-              <a
-                href={settings.googleReviewUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0 w-fit"
-              >
-                <Star className="h-3.5 w-3.5 text-amber-500 fill-amber-500" />
-                Read & Write a Google Review
-                <ExternalLink className="h-3 w-3 text-slate-400" />
-              </a>
-            )}
+
+            <div className="space-y-4 text-sm leading-relaxed text-slate-600 lg:col-span-7">
+              <p>
+                Yash Computers is an authorized learning center of the Maharashtra Knowledge Corporation Limited (MKCL) in Pune, dedicated to delivering quality computer education for the past 20 years. Over this remarkable journey, more than 10,000 students have successfully completed their training with us and are now working in well-placed, reputable positions across various industries.
+              </p>
+              <p>
+                To prepare students for rapidly evolving technology and modern job markets, we offer over 50 diverse vocational and professional courses. Our curriculum includes MS-CIT, TallyPrime, Advanced Excel, MS-Office with AI, Programming Languages (C, C++, Java, Python), Data Analytics (SQL, Power BI, Tableau), Graphic Design, AutoCAD, Digital Marketing, Hardware &amp; Networking, and Typing (English/Marathi 30 &amp; 40 WPM), among many others.
+              </p>
+            </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-8 border-t border-slate-200 pt-10 md:grid-cols-3">
-            {TESTIMONIALS.map((item) => (
-              <figure key={item.name} className="flex flex-col justify-between">
-                <blockquote className="text-sm leading-relaxed text-slate-700">
-                  “{item.quote}”
-                </blockquote>
-                <figcaption className="mt-6 border-t border-slate-200 pt-4">
-                  <p className="text-sm font-semibold text-slate-900">{item.name}</p>
-                  <p className="mt-0.5 text-xs text-slate-500">{item.role}</p>
-                  <p className="mt-0.5 text-xs font-medium text-[#1D4ED8]">{item.course}</p>
-                </figcaption>
-              </figure>
-            ))}
+          {/* Our Team */}
+          <div className="border-t border-slate-200 pt-14">
+            <div className="max-w-2xl">
+              <p className="text-xs font-medium text-[#1D4ED8]">Our Team</p>
+              <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900 text-balance">
+                Experienced educators and staff guiding every learner.
+              </h3>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+              {TEAM_MEMBERS.map((member) => (
+                <article
+                  key={member.name}
+                  className="flex flex-col rounded-xl border border-slate-200 bg-white p-6"
+                >
+                  <div className="flex items-start gap-4">
+                    <TeamAvatar
+                      photoUrl={member.photoUrl}
+                      name={member.name}
+                      initials={member.initials}
+                    />
+                    <div className="min-w-0 pt-1">
+                      <h4 className="font-display text-lg font-semibold text-slate-900">
+                        {member.name}
+                      </h4>
+                      <p className="mt-0.5 text-xs text-slate-500">
+                        <span className="font-medium text-slate-700">{member.role}</span>
+                        <span aria-hidden="true"> · </span>
+                        <span className="tabular-nums">{member.experience} Experience</span>
+                      </p>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-slate-600">
+                    {member.profile}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          {/* Graduate Outcomes & Google Reviews */}
+          <div className="border-t border-slate-200 pt-14">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div className="max-w-2xl">
+                <p className="text-xs font-medium text-[#1D4ED8]">Graduate Outcomes</p>
+                <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900 text-balance">
+                  Hands-on lab training backed by real student results.
+                </h3>
+              </div>
+              {settings.googleReviewUrl && (
+                <a
+                  href={settings.googleReviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0 w-fit"
+                >
+                  <Star className="h-3.5 w-3.5 text-amber-500 fill-amber-500" />
+                  Read &amp; Write a Google Review
+                  <ExternalLink className="h-3 w-3 text-slate-400" />
+                </a>
+              )}
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
+              {TESTIMONIALS.map((item) => (
+                <figure key={item.name} className="flex flex-col justify-between">
+                  <blockquote className="text-sm leading-relaxed text-slate-700">
+                    “{item.quote}”
+                  </blockquote>
+                  <figcaption className="mt-6 border-t border-slate-200 pt-4">
+                    <p className="text-sm font-semibold text-slate-900">{item.name}</p>
+                    <p className="mt-0.5 text-xs text-slate-500">{item.role}</p>
+                    <p className="mt-0.5 text-xs font-medium text-[#1D4ED8]">{item.course}</p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </section>
 
