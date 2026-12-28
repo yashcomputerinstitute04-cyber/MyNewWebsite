@@ -56,7 +56,17 @@ const CATEGORIES: ('All' | CourseCategory)[] = [
   'Skills & Career',
 ];
 
-const TEAM_MEMBERS = [
+interface TeamMember {
+  name: string;
+  initials: string;
+  photoUrl?: string;
+  role: string;
+  experience?: string;
+  location?: string;
+  profile: string;
+}
+
+const TEAM_MEMBERS: TeamMember[] = [
   {
     name: 'Mr. Anil Abaji More',
     initials: 'AM',
@@ -91,6 +101,15 @@ const TEAM_MEMBERS = [
     experience: '5 Years',
     profile:
       'Mr. Atul Hatagale has been an experienced trainer at Yash Computers for the past 5 years. He specializes in teaching Tally, MS-CIT, and various Advanced Courses. Known for his engaging teaching style and strong focus on hands-on practical sessions, he helps students build a solid foundation in their subjects and achieve excellent results in their examinations.',
+  },
+  {
+    name: 'Mr. Chetan Anand Ingale',
+    initials: 'CI',
+    photoUrl: '/assets/aistudio/IMG-20261030-WA0053_6c750320.jpg',
+    role: 'Hardware & Networking Trainer',
+    location: 'Bibwewadi, Pune',
+    profile:
+      'Mr. Chetan Anand Ingale leads the Hardware and Networking training department at Yash Computers. With a strong emphasis on hands-on practical learning over purely theoretical instruction, he ensures that students gain real-world technical expertise. He teaches PC assembling, operating system installation, hardware and software troubleshooting, and networking setup in a clear and easy-to-understand manner. Upholding Yash Computers\u2019 20+ year legacy of excellence, he plays a key role in making students confident, self-reliant, and job-ready for today\u2019s IT and technical industry.',
   },
 ];
 
@@ -810,7 +829,7 @@ export function PublicWebsite({
               {TEAM_MEMBERS.map((member) => (
                 <article
                   key={member.name}
-                  className="flex flex-col rounded-xl border border-slate-200 bg-white p-6"
+                  className="flex flex-col rounded-xl border border-slate-200 bg-white p-6 last:odd:md:col-span-2"
                 >
                   <div className="flex items-start gap-4">
                     <TeamAvatar
@@ -824,12 +843,22 @@ export function PublicWebsite({
                       </h4>
                       <p className="mt-0.5 text-xs text-slate-500">
                         <span className="font-medium text-slate-700">{member.role}</span>
-                        <span aria-hidden="true"> · </span>
-                        <span className="tabular-nums">{member.experience} Experience</span>
+                        {member.experience && (
+                          <>
+                            <span aria-hidden="true"> · </span>
+                            <span className="tabular-nums">{member.experience} Experience</span>
+                          </>
+                        )}
+                        {member.location && (
+                          <>
+                            <span aria-hidden="true"> · </span>
+                            <span>{member.location}</span>
+                          </>
+                        )}
                       </p>
                     </div>
                   </div>
-                  <p className="mt-4 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-4 max-w-4xl text-sm leading-relaxed text-slate-600">
                     {member.profile}
                   </p>
                 </article>
