@@ -132,6 +132,15 @@ const TEAM_MEMBERS: TeamMember[] = [
     profile:
       'Abdul Kadar Mahajan has been serving as the Exam Controller at Yash Computers, Bibwewadi, Pune, for the past 10 years. With his disciplined approach and meticulous attention to detail, he plays a vital role in planning, coordinating, and conducting all institute examinations smoothly and transparently. Backed by a decade of experience, he ensures fair evaluation, timely results, and a supportive environment for students during assessments. His dedication and consistency make him a trusted pillar of academic excellence at Yash Computers.',
   },
+  {
+    name: 'Girish Naik',
+    initials: 'GN',
+    photoUrl: '/assets/aistudio/IMG-20261222-WA0006__1__fa850a61.jpg',
+    role: 'Exam Controller',
+    experience: '4+ Years',
+    profile:
+      'Girish Naik has been serving as an Exam Controller at Yash Computers, Bibwewadi, Pune, for the past 4 years. He plays a key role in organizing, coordinating, and managing examinations smoothly across various computer courses at the institute. With 4 years of dedicated experience, a calm demeanor, and strong attention to detail, he ensures transparent evaluations and provides supportive guidance to students during assessments. His consistent efforts help maintain high academic standards at Yash Computers.',
+  },
 ];
 
 const TESTIMONIALS = [
