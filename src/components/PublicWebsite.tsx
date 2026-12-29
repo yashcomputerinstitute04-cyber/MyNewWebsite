@@ -123,6 +123,15 @@ const TEAM_MEMBERS: TeamMember[] = [
     profile:
       'Pratiksha Tukaram Parshe has been successfully leading the Marketing Department at Yash Computers, Bibwewadi, Pune, for the past 5 years. She plays a key role in expanding the institute\u2019s reach, sharing accurate course information with aspiring students, and strengthening the institute\u2019s brand value. With strong communication skills, sharp market understanding, and a student-first approach, she has built lasting trust among students and parents alike. Through effective planning of both digital and offline marketing campaigns, she consistently contributes to positioning Yash Computers as a leading computer training institute.',
   },
+  {
+    name: 'Abdul Kadar Mahajan',
+    initials: 'AM',
+    photoUrl: '/assets/aistudio/Screenshot_20261222-143216_WhatsApp_Business__1__dd9ddd72.png',
+    role: 'Exam Controller',
+    experience: '10+ Years',
+    profile:
+      'Abdul Kadar Mahajan has been serving as the Exam Controller at Yash Computers, Bibwewadi, Pune, for the past 10 years. With his disciplined approach and meticulous attention to detail, he plays a vital role in planning, coordinating, and conducting all institute examinations smoothly and transparently. Backed by a decade of experience, he ensures fair evaluation, timely results, and a supportive environment for students during assessments. His dedication and consistency make him a trusted pillar of academic excellence at Yash Computers.',
+  },
 ];
 
 const TESTIMONIALS = [
