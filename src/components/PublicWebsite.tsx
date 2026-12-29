@@ -119,7 +119,6 @@ const TEAM_MEMBERS: TeamMember[] = [
     photoUrl: '/assets/aistudio/IMG-20260423-WA0004_f3d9a970.jpg',
     role: 'Head of Marketing Department',
     experience: '5+ Years',
-    phone: '8828079125',
     email: 'parshepratiksha6@gmail.com',
     profile:
       'Pratiksha Tukaram Parshe has been successfully leading the Marketing Department at Yash Computers, Bibwewadi, Pune, for the past 5 years. She plays a key role in expanding the institute\u2019s reach, sharing accurate course information with aspiring students, and strengthening the institute\u2019s brand value. With strong communication skills, sharp market understanding, and a student-first approach, she has built lasting trust among students and parents alike. Through effective planning of both digital and offline marketing campaigns, she consistently contributes to positioning Yash Computers as a leading computer training institute.',
