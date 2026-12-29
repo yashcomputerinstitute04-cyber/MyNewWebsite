@@ -63,6 +63,8 @@ interface TeamMember {
   role: string;
   experience?: string;
   location?: string;
+  phone?: string;
+  email?: string;
   profile: string;
 }
 
@@ -110,6 +112,17 @@ const TEAM_MEMBERS: TeamMember[] = [
     location: 'Bibwewadi, Pune',
     profile:
       'Mr. Chetan Anand Ingale leads the Hardware and Networking training department at Yash Computers. With a strong emphasis on hands-on practical learning over purely theoretical instruction, he ensures that students gain real-world technical expertise. He teaches PC assembling, operating system installation, hardware and software troubleshooting, and networking setup in a clear and easy-to-understand manner. Upholding Yash Computers\u2019 20+ year legacy of excellence, he plays a key role in making students confident, self-reliant, and job-ready for today\u2019s IT and technical industry.',
+  },
+  {
+    name: 'Pratiksha Tukaram Parshe',
+    initials: 'PP',
+    photoUrl: '/assets/aistudio/IMG-20260423-WA0004_f3d9a970.jpg',
+    role: 'Head of Marketing Department',
+    experience: '5+ Years',
+    phone: '8828079125',
+    email: 'parshepratiksha6@gmail.com',
+    profile:
+      'Pratiksha Tukaram Parshe has been successfully leading the Marketing Department at Yash Computers, Bibwewadi, Pune, for the past 5 years. She plays a key role in expanding the institute\u2019s reach, sharing accurate course information with aspiring students, and strengthening the institute\u2019s brand value. With strong communication skills, sharp market understanding, and a student-first approach, she has built lasting trust among students and parents alike. Through effective planning of both digital and offline marketing campaigns, she consistently contributes to positioning Yash Computers as a leading computer training institute.',
   },
 ];
 
@@ -861,6 +874,30 @@ export function PublicWebsite({
                   <p className="mt-4 max-w-4xl text-sm leading-relaxed text-slate-600">
                     {member.profile}
                   </p>
+                  {(member.phone || member.email) && (
+                    <div className="mt-auto pt-5">
+                      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-100 pt-4 text-xs text-slate-600">
+                        {member.phone && (
+                          <a
+                            href={`tel:+91${member.phone.replace(/\D/g, '')}`}
+                            className="inline-flex items-center gap-1.5 font-medium text-slate-700 hover:text-[#1D4ED8] transition-colors tabular-nums"
+                          >
+                            <Phone className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                            {member.phone}
+                          </a>
+                        )}
+                        {member.email && (
+                          <a
+                            href={`mailto:${member.email}`}
+                            className="inline-flex items-center gap-1.5 font-medium text-slate-700 hover:text-[#1D4ED8] transition-colors break-all"
+                          >
+                            <Mail className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                            {member.email}
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </article>
               ))}
             </div>
