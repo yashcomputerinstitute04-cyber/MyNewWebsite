@@ -141,6 +141,15 @@ const TEAM_MEMBERS: TeamMember[] = [
     profile:
       'Girish Naik has been serving as an Exam Controller at Yash Computers, Bibwewadi, Pune, for the past 4 years. He plays a key role in organizing, coordinating, and managing examinations smoothly across various computer courses at the institute. With 4 years of dedicated experience, a calm demeanor, and strong attention to detail, he ensures transparent evaluations and provides supportive guidance to students during assessments. His consistent efforts help maintain high academic standards at Yash Computers.',
   },
+  {
+    name: 'Jyothi Dinesh Rathod',
+    initials: 'JR',
+    photoUrl: '/assets/aistudio/IMG-20261230-WA0008_c3b829c7.jpg',
+    role: 'Advanced Excel & MS-CIT Instructor (Staff)',
+    experience: '1 Year',
+    profile:
+      'Jyothi Dinesh Rathod works as an Advanced Excel and MS-CIT instructor at Yash Computers. With 1 year of experience in the field, she focuses on delivering clear, practical, and easy-to-follow computer and Excel training to students.',
+  },
 ];
 
 const TESTIMONIALS = [
