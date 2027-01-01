@@ -151,13 +151,13 @@ const TEAM_MEMBERS: TeamMember[] = [
       'Jyothi Dinesh Rathod works as an Advanced Excel and MS-CIT instructor at Yash Computers. With 1 year of experience in the field, she focuses on delivering clear, practical, and easy-to-follow computer and Excel training to students.',
   },
   {
-    name: 'Junaid Khan',
+    name: 'Mr. Juned Khan',
     initials: 'JK',
     photoUrl: '/assets/aistudio/1798806195312_3abf7d88.png',
     role: 'Graphic Designer',
     experience: '1 Year',
     profile:
-      'Junaid Khan is a creative and dedicated Graphic Designer at Yash Computers with 1 year of experience in visual design. He specializes in crafting clean, modern, and engaging designs tailored to institutional and client needs\u2014including social media graphics, banners, posters, logos, visiting cards, and promotional materials. Focused on visual quality and attention to detail, he helps bring ideas to life through impactful design.',
+      'Mr. Juned Khan is a creative and dedicated Graphic Designer at Yash Computers with 1 year of experience in visual design. He specializes in crafting clean, modern, and engaging designs tailored to institutional and client needs\u2014including social media graphics, banners, posters, logos, visiting cards, and promotional materials. Focused on visual quality and attention to detail, he helps bring ideas to life through impactful design.',
   },
 ];
 
